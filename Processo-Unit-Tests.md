@@ -2,62 +2,58 @@
 
 ## Introdução
 
-Este documento descreve o processo da equipe para planejar, criar e avaliar
-testes unitários no projeto Case-Law.
+Este documento descreve o processo utilizado pela equipe para planejar, criar
+e avaliar testes unitários no projeto Case-Law.
 
-O projeto possui uma arquitetura com frontend, backend e pipeline de dados.
-O processo é único, mas as ferramentas variam conforme a parte testada.
-
-## Partes do projeto e ferramentas
+## Ferramentas
 
 ### Backend
 
-- Tecnologia: Python;
-- ferramenta principal: **PyTest**;
-- possíveis simulações: `monkeypatch` e `unittest.mock`.
+- **PyTest:** execução dos testes unitários;
+- **monkeypatch:** simulação de variáveis de ambiente;
+- **unittest.mock:** criação de mocks para dependências externas.
 
 ### Frontend
 
-- Tecnologia: React com TypeScript;
-- ferramenta possível: **Vitest** ou **Jest**;
-- foco: funções, componentes e transformações que possuam comportamento.
+- **Vitest:** execução dos testes unitários de React e TypeScript;
+- **Testing Library:** interação com componentes e verificação de resultados;
+- **mocks do Vitest:** isolamento de chamadas externas.
 
 ### Pipeline de dados
 
-- Tecnologia: Python, DLT e SQLMesh;
-- ferramenta principal para código Python: **PyTest**;
-- foco: funções de extração e transformações que contenham lógica.
+- **PyTest:** execução dos testes unitários das funções Python;
+- **unittest.mock:** isolamento de fontes e serviços externos.
 
 ### Cobertura
 
-**Coverage Gutters** pode ser usado no VS Code para visualizar um relatório de
-cobertura quando a ferramenta de cobertura estiver configurada para a parte
-correspondente. Ele é um recurso de visualização, não substitui os testes.
+- **Coverage Gutters:** visualização da cobertura no VS Code;
+- o relatório de cobertura é analisado junto com os cenários testados.
 
 ## Processo da equipe
 
-1. Na reunião de planejamento, definir as classes, funções ou componentes que
-   serão cobertos em cada parte do projeto.
-2. Priorizar unidades que contenham regras, validações ou transformações.
-3. Definir cenários usando Given, When e Then.
-4. Isolar dependências com mocks ou simulações quando necessário.
-5. Implementar os testes automatizados usando a ferramenta adequada à
-   linguagem.
-6. Executar os testes e analisar os resultados.
-7. Corrigir falhas ou ajustar o teste quando o comportamento tiver mudado
-   intencionalmente.
-8. Registrar a cobertura e o resultado da validação.
+1. Na reunião de planejamento, são definidas as classes, funções e
+   componentes que serão cobertos em cada parte do projeto.
+2. O desenvolvedor prioriza unidades que contenham regras, validações ou
+   transformações.
+3. Os cenários são definidos usando Given, When e Then.
+4. Dependências externas são isoladas com mocks ou simulações.
+5. Os testes automatizados são implementados com a ferramenta da respectiva
+   parte do projeto.
+6. Os testes são executados localmente.
+7. Falhas são investigadas e corrigidas antes da aprovação da alteração.
+8. O resultado e a cobertura são registrados na revisão.
 
 ## Critérios de aceitação
 
-Um teste unitário deve ser:
+Um teste unitário:
 
-- isolado;
-- rápido;
-- repetível;
-- independente de internet e infraestrutura externa;
-- claro sobre o comportamento esperado;
-- capaz de falhar quando a regra testada for quebrada.
+- testa uma unidade específica;
+- é isolado;
+- é rápido;
+- é repetível;
+- não depende de internet ou infraestrutura externa;
+- verifica claramente o comportamento esperado;
+- falha quando a regra testada é quebrada.
 
 ## Resultado no fluxo DevOps
 
@@ -68,11 +64,13 @@ Unidades definidas no planejamento
     ↓
 Testes unitários automatizados
     ↓
-Resultados analisados
+Resultados e cobertura analisados
     ↓
-Código validado ou devolvido para correção
+Correção ou aprovação
+    ↓
+Execução automatizada no CI
 ```
 
-O CI poderá executar os testes em uma etapa própria. Esta documentação define
-o processo de testes unitários, não a configuração do CI.
+O processo de testes unitários entrega os cenários automatizados, os resultados
+e a análise de qualidade que alimentam a etapa de CI e a revisão da alteração.
 
