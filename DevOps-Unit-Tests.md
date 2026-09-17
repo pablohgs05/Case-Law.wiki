@@ -4,177 +4,86 @@
 
 ## Introdução
 
-Teste unitário é uma prática de qualidade de software que verifica uma
-unidade isolada do código, normalmente uma função, método ou componente.
-Seu objetivo é confirmar automaticamente se uma regra continua produzindo o
-resultado esperado depois de uma alteração.
+Teste unitário verifica uma unidade isolada do código e confirma se ela
+produz o resultado esperado. Ele ajuda a encontrar erros rapidamente e a
+manter a qualidade durante o desenvolvimento.
 
-No Case-Law, a entrega foi aplicada ao backend Python, que utiliza FastAPI e
-PyTest. O escopo desta documentação é exclusivamente teste unitário. Testes
-de integração e a implementação do CI não fazem parte desta etapa.
+No Case-Law, os testes unitários são feitos no backend Python com **PyTest**.
+Esta documentação trata somente de testes unitários.
 
 ## Aplicação do Teste Unitário
 
-A unidade escolhida no estado atual do projeto é o comportamento da classe
-`Settings`, localizada em `backend/app/config.py`.
+A unidade escolhida é a classe `Settings`, em
+`backend/app/config.py`. Ela possui lógica porque transforma a configuração
+`CORS_ORIGINS` em uma lista e lê o ambiente da aplicação.
 
-Essa classe foi escolhida porque possui lógica real: lê configurações do
-ambiente e transforma `CORS_ORIGINS` em uma lista de origens. Uma alteração
-incorreta nesse comportamento pode impedir a comunicação entre o frontend e
-a API.
+### 1. Seleção do código
 
-### 1. Seleção do código com lógica
-
-São priorizados para testes unitários:
+São priorizados códigos com lógica, como:
 
 - regras de negócio;
 - serviços;
-- funções e classes utilitárias;
-- validações e transformações de dados;
-- configurações que possuam transformação ou regra.
+- funções utilitárias;
+- validações e transformações.
 
-Não são priorizados, neste momento, arquivos que apenas representam
-infraestrutura sem lógica própria, como servidor, banco ou configuração de
-ambiente de execução.
+Infraestrutura sem lógica própria não é o foco deste teste.
 
 ### 2. Criação dos casos de teste
 
-Os casos foram implementados em:
+Os casos ficam em `backend/tests/test_config.py` e seguem:
 
-```text
-backend/tests/test_config.py
-```
+- **Given:** preparar o ambiente;
+- **When:** criar `Settings`;
+- **Then:** verificar o resultado.
 
-Cada cenário segue a estrutura **Given / When / Then**:
-
-- **Given (Dado):** define o contexto inicial;
-- **When (Quando):** executa o comportamento que será testado;
-- **Then (Então):** verifica o resultado esperado.
-
-Exemplo aplicado ao projeto:
+Exemplo:
 
 ```python
-def test_cors_origins_reads_a_comma_separated_list(
+def test_cors_origins_reads_a_single_origin(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    # Given: duas origens configuradas no ambiente
-    monkeypatch.setenv(
-        "CORS_ORIGINS", "http://localhost:5173, https://caselaw.example.com"
-    )
+    # Given
+    monkeypatch.setenv("CORS_ORIGINS", "https://caselaw.example.com")
 
-    # When: a configuração é criada
+    # When
     settings = Settings()
 
-    # Then: a string é convertida em uma lista limpa
-    assert settings.cors_origins == [
-        "http://localhost:5173",
-        "https://caselaw.example.com",
-    ]
+    # Then
+    assert settings.cors_origins == ["https://caselaw.example.com"]
 ```
 
-O `monkeypatch` simula a variável de ambiente somente durante o teste e
-restaura o estado depois. Isso evita depender de um arquivo `.env` real,
-mantém o teste isolado e torna sua execução repetível.
+O `monkeypatch` simula a variável de ambiente somente durante o teste.
+Não é necessário mockar banco ou API externa neste módulo.
 
-### 3. Cenários implementados
-
-Foram implementados quatro cenários:
-
-1. utiliza a origem local padrão quando `CORS_ORIGINS` não foi definido;
-2. lê corretamente uma única origem;
-3. separa várias origens por vírgula e remove espaços;
-4. lê o valor de `ENVIRONMENT` definido no ambiente.
-
-### 4. Execução e resultado
-
-Na pasta `backend`, os testes podem ser executados com:
+### 3. Execução
 
 ```bash
-uv sync --locked
+cd backend
 uv run pytest -m unit -v
 ```
 
-O resultado validado para esta entrega foi:
+Resultado validado: **4 testes aprovados**.
+
+## Qualidade e DevOps
+
+Os testes devem ser rápidos, isolados, repetíveis e verificar comportamentos
+importantes. Cobertura ajuda a encontrar código sem teste, mas não garante
+qualidade perfeita.
+
+O fluxo é:
 
 ```text
-4 passed
-```
-
-Os testes também possuem o marcador `unit`, configurado no
-`backend/pyproject.toml`, permitindo executar somente os cenários unitários.
-
-## Mocks e simulações
-
-Mocks e simulações devem ser usados quando a unidade possui dependências
-externas que não fazem parte do comportamento que está sendo avaliado.
-
-Neste caso, foi usada a simulação de variável de ambiente com `monkeypatch`.
-Não foi criado um mock artificial porque `Settings` não depende de banco,
-API externa ou outro serviço. O objetivo é testar a transformação da
-configuração, não simular uma dependência inexistente.
-
-## Verificação de qualidade
-
-O teste unitário deve ser:
-
-- isolado;
-- determinístico;
-- repetível;
-- rápido;
-- independente da ordem de execução;
-- claro quanto ao comportamento esperado.
-
-Cobertura de código pode ajudar a identificar trechos sem teste, mas não
-garante qualidade perfeita. Um teste pode executar uma linha sem verificar
-adequadamente o resultado. Por isso, os casos foram escolhidos pelo risco e
-pelo comportamento observável da configuração.
-
-## Relação com DevOps
-
-Esta entrega representa a etapa de validação automatizada do código:
-
-```text
-Alteração no código
-        ↓
+Código alterado
+    ↓
 Teste unitário
-        ↓
+    ↓
 Resultado aprovado ou falho
-        ↓
+    ↓
 Correção, se necessário
-        ↓
-Código pronto para a próxima etapa do processo DevOps
+    ↓
+Próxima etapa do processo DevOps
 ```
 
-O teste unitário não é o CI. O teste é o artefato de qualidade que poderá ser
-executado futuramente pelo pipeline. Nesta etapa, a implementação ficou
-restrita aos testes e à documentação do processo.
-
-## Perguntas para apresentação
-
-**Por que esse teste é unitário?**
-
-Porque testa isoladamente o comportamento de `Settings`, sem servidor HTTP,
-banco de dados, rede ou frontend.
-
-**Por que essa parte foi escolhida?**
-
-Porque ela contém lógica de transformação: converte uma string de ambiente em
-uma lista de origens e aplica valores padrão.
-
-**Por que usar `monkeypatch`?**
-
-Para simular o ambiente de forma controlada, sem alterar permanentemente a
-máquina ou depender de um arquivo externo.
-
-**Por que não usar mock?**
-
-Porque não há uma dependência externa nesse módulo que precise ser substituída.
-Adicionar um mock sem necessidade deixaria o exemplo mais complexo sem testar
-algo relevante.
-
-**O que ocorre quando o teste falha?**
-
-O PyTest informa o cenário com problema e retorna código de erro. O
-desenvolvedor deve investigar, corrigir o código ou atualizar o teste se o
-comportamento tiver sido alterado intencionalmente.
+O teste unitário é a verificação de qualidade. CI é uma etapa separada que
+poderá executar esse comando futuramente.
 
