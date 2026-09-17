@@ -4,86 +4,86 @@
 
 ## Introdução
 
-Teste unitário verifica uma unidade isolada do código e confirma se ela
-produz o resultado esperado. Ele ajuda a encontrar erros rapidamente e a
-manter a qualidade durante o desenvolvimento.
+Teste unitário é uma prática de qualidade que verifica unidades isoladas do
+código e confirma se o resultado esperado foi produzido. Seu objetivo é
+encontrar erros rapidamente, proteger comportamentos importantes e facilitar
+a manutenção do projeto.
 
-No Case-Law, os testes unitários são feitos no backend Python com **PyTest**.
-Esta documentação trata somente de testes unitários.
+Este documento descreve o processo de testes unitários do Case-Law. Ele não
+define uma classe específica ou uma quantidade fixa de testes. À medida que o
+projeto evoluir, novas unidades poderão ser incluídas no processo.
 
 ## Aplicação do Teste Unitário
 
-A unidade escolhida é a classe `Settings`, em
-`backend/app/config.py`. Ela possui lógica porque transforma a configuração
-`CORS_ORIGINS` em uma lista e lê o ambiente da aplicação.
+A unidade a ser testada pode ser uma função, método, classe, serviço ou
+componente que possua lógica verificável.
 
-### 1. Seleção do código
+### 1. Planejamento dos casos de teste
 
-São priorizados códigos com lógica, como:
+Na reunião de planejamento serão definidas as unidades que serão cobertas,
+considerando:
 
 - regras de negócio;
 - serviços;
 - funções utilitárias;
-- validações e transformações.
+- validações;
+- transformações de dados;
+- código com maior risco de regressão.
 
-Infraestrutura sem lógica própria não é o foco deste teste.
+Testes unitários devem priorizar código que possui lógica, e não infraestrutura
+sem comportamento próprio.
 
-### 2. Criação dos casos de teste
+### 2. Criação dos casos pelo desenvolvedor
 
-Os casos ficam em `backend/tests/test_config.py` e seguem:
+O desenvolvedor isola a unidade escolhida e define os cenários usando:
 
-- **Given:** preparar o ambiente;
-- **When:** criar `Settings`;
-- **Then:** verificar o resultado.
+- **Given:** contexto inicial;
+- **When:** ação ou método executado;
+- **Then:** resultado esperado.
 
-Exemplo:
+Quando a unidade depender de outro componente, podem ser utilizados mocks ou
+simulações para manter o teste isolado. O mock deve representar somente a
+dependência necessária para o cenário.
 
-```python
-def test_cors_origins_reads_a_single_origin(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    # Given
-    monkeypatch.setenv("CORS_ORIGINS", "https://caselaw.example.com")
+### 3. Execução e análise
 
-    # When
-    settings = Settings()
+Os testes devem ser executados localmente antes da revisão da alteração. O
+desenvolvedor registra o comando utilizado, os cenários cobertos e o resultado
+obtido.
 
-    # Then
-    assert settings.cors_origins == ["https://caselaw.example.com"]
-```
+Um teste aprovado indica que o comportamento verificado passou naquele cenário.
+Uma falha deve ser investigada e corrigida antes de considerar a alteração
+pronta.
 
-O `monkeypatch` simula a variável de ambiente somente durante o teste.
-Não é necessário mockar banco ou API externa neste módulo.
+### 4. Qualidade e cobertura
 
-### 3. Execução
+A cobertura pode ajudar a identificar partes do código que ainda não possuem
+testes. Ela não representa qualidade perfeita: um teste pode executar uma
+linha sem verificar corretamente o comportamento.
 
-```bash
-cd backend
-uv run pytest -m unit -v
-```
+Por isso, a equipe deve avaliar também a relevância dos cenários, a clareza
+das verificações e os riscos do código.
 
-Resultado validado: **4 testes aprovados**.
+## Relação com DevOps
 
-## Qualidade e DevOps
-
-Os testes devem ser rápidos, isolados, repetíveis e verificar comportamentos
-importantes. Cobertura ajuda a encontrar código sem teste, mas não garante
-qualidade perfeita.
-
-O fluxo é:
+O teste unitário é uma etapa de validação automatizada dentro do processo:
 
 ```text
-Código alterado
+Planejamento
     ↓
-Teste unitário
+Desenvolvimento
     ↓
-Resultado aprovado ou falho
+Testes unitários
     ↓
-Correção, se necessário
+Análise dos resultados
     ↓
-Próxima etapa do processo DevOps
+Correção ou aprovação
+    ↓
+Próxima etapa do fluxo DevOps
 ```
 
-O teste unitário é a verificação de qualidade. CI é uma etapa separada que
-poderá executar esse comando futuramente.
+O CI é responsável por executar verificações automaticamente quando for
+configurado, mas não faz parte da implementação desta documentação. A entrega
+dos testes unitários consiste em cenários automatizados, execução reproduzível
+e registro dos resultados.
 

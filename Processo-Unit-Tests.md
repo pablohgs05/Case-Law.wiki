@@ -2,60 +2,63 @@
 
 ## Introdução
 
-Este documento descreve o processo de teste unitário aplicado ao Case-Law.
+Este documento descreve o processo da equipe para planejar, criar e avaliar
+testes unitários no projeto Case-Law.
 
 ## Ferramentas
 
-- **PyTest:** executa os testes;
-- **monkeypatch:** simula variáveis de ambiente;
-- **uv:** instala as dependências e executa os comandos;
-- **Coverage Gutters:** pode ser usado no VS Code para visualizar cobertura,
-  quando uma ferramenta de cobertura for adicionada ao projeto.
+As ferramentas serão escolhidas de acordo com a tecnologia da unidade
+avaliada:
 
-## Processo
+- **PyTest:** testes unitários do backend Python;
+- **monkeypatch ou mocks:** simulação de ambiente e dependências quando
+  necessário;
+- **Jest ou ferramenta equivalente:** caso sejam criados testes unitários para
+  o frontend JavaScript/TypeScript;
+- **Coverage Gutters:** visualização de cobertura no VS Code quando houver
+  relatório de cobertura disponível.
 
-1. Identificar uma função, classe ou transformação que tenha lógica.
-2. Definir o cenário e o resultado esperado.
-3. Implementar o teste usando Given / When / Then.
-4. Isolar dependências externas com simulação quando necessário.
-5. Executar os testes e corrigir falhas.
-6. Registrar o resultado.
+A ferramenta não substitui o processo. O mais importante é testar a lógica da
+unidade escolhida e verificar o resultado esperado.
 
-No estado atual, a unidade escolhida é `Settings`, em
-`backend/app/config.py`. Existem quatro cenários em
-`backend/tests/test_config.py`.
+## Processo da equipe
 
-## Execução
+1. Na reunião de planejamento, definir as classes, funções ou componentes que
+   serão cobertos.
+2. Priorizar unidades que contenham regras, validações ou transformações.
+3. Definir cenários usando Given, When e Then.
+4. Isolar dependências com mocks ou simulações quando necessário.
+5. Implementar os testes automatizados.
+6. Executar os testes e analisar os resultados.
+7. Corrigir falhas ou ajustar o teste quando o comportamento tiver mudado
+   intencionalmente.
+8. Registrar a cobertura e o resultado da validação.
 
-```bash
-cd backend
-uv run pytest -m unit -v
-```
+## Critérios de aceitação
 
-Resultado esperado: `4 passed`.
+Um teste unitário deve ser:
 
-## Entrega do processo
+- isolado;
+- rápido;
+- repetível;
+- independente de internet e infraestrutura externa;
+- claro sobre o comportamento esperado;
+- capaz de falhar quando a regra testada for quebrada.
 
-A entrega contém:
-
-- casos automatizados;
-- marcador `unit`;
-- dependências de teste declaradas;
-- documentação do processo;
-- resultado verificável.
-
-O processo de DevOps fica:
+## Resultado no fluxo DevOps
 
 ```text
-Desenvolvimento
+Código desenvolvido
     ↓
-Teste unitário
+Unidades definidas no planejamento
     ↓
-Análise do resultado
+Testes unitários automatizados
     ↓
-Correção ou aprovação
+Resultados analisados
+    ↓
+Código validado ou devolvido para correção
 ```
 
-Esta etapa não implementa testes de integração nem CI. O comando de teste
-fica preparado para ser usado em uma etapa posterior.
+O CI poderá executar os testes em uma etapa própria. Esta documentação define
+o processo de testes unitários, não a configuração do CI.
 
