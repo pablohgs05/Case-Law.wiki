@@ -9,9 +9,10 @@ código e confirma se o resultado esperado foi produzido. Seu objetivo é
 encontrar erros rapidamente, proteger comportamentos importantes e facilitar
 a manutenção do projeto.
 
-Este documento descreve o processo de testes unitários do Case-Law. Ele não
-define uma classe específica ou uma quantidade fixa de testes. À medida que o
-projeto evoluir, novas unidades poderão ser incluídas no processo.
+O Case-Law possui uma arquitetura com mais de uma parte: frontend, backend e
+pipeline de dados. Por isso, o processo de testes unitários considera cada
+parte de acordo com sua linguagem e suas responsabilidades. Esta página
+descreve o processo, não uma lista definitiva de testes já implementados.
 
 ## Aplicação do Teste Unitário
 
@@ -28,10 +29,11 @@ considerando:
 - funções utilitárias;
 - validações;
 - transformações de dados;
+- componentes do frontend com comportamento;
 - código com maior risco de regressão.
 
-Testes unitários devem priorizar código que possui lógica, e não infraestrutura
-sem comportamento próprio.
+Testes unitários devem priorizar código que possui lógica, e não arquivos que
+apenas representam infraestrutura sem comportamento próprio.
 
 ### 2. Criação dos casos pelo desenvolvedor
 
