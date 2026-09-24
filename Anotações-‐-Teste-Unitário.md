@@ -1,0 +1,1 @@
+Definição de Unidade -> Quem corrige quem corrige o que quebrou de outra pessoa -> PR recusada e voltar -> Criar o processo para trazer e aplicar na equipe de desenvolvimento - APLICAR O PROCESSO NA EQUIPE DE DESENVOLVIMENTO -> Definir critérios
