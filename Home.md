@@ -7,6 +7,7 @@
 > componente com comportamento próprio.”
 
 Unidade é uma parte do código que possui um comportamento próprio e que conseguimos testar isoladamente.
+
 O tamanho do arquivo não define a unidade. O comportamento verificável define.
 O teste prepara a unidade, executa a ação e verifica o resultado sem testar o
 sistema inteiro.
