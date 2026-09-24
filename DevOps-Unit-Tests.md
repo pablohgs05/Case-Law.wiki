@@ -12,10 +12,10 @@ de uma alteração ser aprovada.
 
 Na reunião de planejamento/refinamento, a equipe de desenvolvimento define:
 
-- a unidade que será coberta;
+- a unidade coberta;
 - o comportamento esperado;
 - cenários de sucesso, erro e limite;
-- dependências que serão simuladas;
+- dependências simuladas;
 - evidência necessária para aprovar a alteração.
 
 O responsável pelo produto apresenta o objetivo da história. Os desenvolvedores
@@ -76,4 +76,3 @@ PR aprovada ou devolvida
     ↓
 Verificação automatizada
 ```
-
