@@ -1,76 +1,64 @@
 # Processo - Unit Tests
 
-## Introdução
+## Objetivo
 
-Este documento descreve o processo utilizado pela equipe para planejar, criar
-e avaliar testes unitários no projeto Case-Law.
+Definir como a equipe planeja, implementa, revisa e aprova testes unitários no
+Case-Law.
 
-## Ferramentas
+## Responsabilidades
 
-### Backend
+### Equipe de desenvolvimento
 
-- **PyTest:** execução dos testes unitários;
-- **monkeypatch:** simulação de variáveis de ambiente;
-- **unittest.mock:** criação de mocks para dependências externas.
+Define os critérios na reunião de planejamento/refinamento, escolhe as
+unidades cobertas e estabelece os cenários que precisam ser comprovados.
 
-### Frontend
+### Autor da alteração
 
-- **Vitest:** execução dos testes unitários de React e TypeScript;
-- **Testing Library:** interação com componentes e verificação de resultados;
-- **mocks do Vitest:** isolamento de chamadas externas.
+Implementa o teste, executa a suíte, registra o resultado e corrige as falhas
+da alteração que produziu.
 
-### Pipeline de dados
+### Revisor
 
-- **PyTest:** execução dos testes unitários das funções Python;
-- **unittest.mock:** isolamento de fontes e serviços externos.
+Verifica se o teste atende ao critério, se a unidade está isolada e se as
+expectativas comprovam o comportamento. Devolve a PR quando o critério não é
+atendido ou quando um teste falha.
 
-### Cobertura
+### Responsável pelo produto
 
-- **Coverage Gutters:** visualização da cobertura no VS Code;
-- o relatório de cobertura é analisado junto com os cenários testados.
+Explica o objetivo da história e valida se o comportamento testado corresponde
+à necessidade do produto.
 
-## Processo da equipe
+## Ferramentas adotadas
 
-1. Na reunião de planejamento, são definidas as classes, funções e
-   componentes que serão cobertos em cada parte do projeto.
-2. O desenvolvedor prioriza unidades que contenham regras, validações ou
-   transformações.
-3. Os cenários são definidos usando Given, When e Then.
-4. Dependências externas são isoladas com mocks ou simulações.
-5. Os testes automatizados são implementados com a ferramenta da respectiva
-   parte do projeto.
-6. Os testes são executados localmente.
-7. Falhas são investigadas e corrigidas antes da aprovação da alteração.
-8. O resultado e a cobertura são registrados na revisão.
+- PyTest para unidades Python;
+- `monkeypatch` e `unittest.mock` para simulações Python;
+- Vitest e Testing Library para unidades React/TypeScript;
+- mocks do Vitest para chamadas externas;
+- Coverage Gutters para visualizar relatórios de cobertura.
 
 ## Critérios de aceitação
 
-Um teste unitário:
+O teste precisa ser isolado, determinístico, repetível, rápido e claro. Ele
+precisa falhar quando o comportamento definido no planejamento for quebrado.
+O resultado da execução fica registrado na revisão da alteração.
 
-- testa uma unidade específica;
-- é isolado;
-- é rápido;
-- é repetível;
-- não depende de internet ou infraestrutura externa;
-- verifica claramente o comportamento esperado;
-- falha quando a regra testada é quebrada.
-
-## Resultado no fluxo DevOps
+## Fluxo de correção
 
 ```text
-Código desenvolvido
+Teste falha ou critério não atendido
     ↓
-Unidades definidas no planejamento
+Revisor devolve a PR
     ↓
-Testes unitários automatizados
+Autor identifica a causa
     ↓
-Resultados e cobertura analisados
+Autor corrige e executa novamente
     ↓
-Correção ou aprovação
+Revisor valida a nova evidência
     ↓
-Execução automatizada no CI
+PR aprovada
 ```
 
-O processo de testes unitários entrega os cenários automatizados, os resultados
-e a análise de qualidade que alimentam a etapa de CI e a revisão da alteração.
+O processo é aplicado ao backend, frontend e pipeline conforme cada unidade
+recebe lógica. A ferramenta acompanha a linguagem; os critérios e as
+responsabilidades permanecem os mesmos.
 

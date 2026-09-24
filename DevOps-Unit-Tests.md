@@ -4,80 +4,76 @@
 
 ## Introdução
 
-Teste unitário é uma prática de qualidade que verifica unidades isoladas do
-código e confirma se o resultado esperado foi produzido. O objetivo é
-encontrar erros rapidamente, proteger comportamentos importantes e facilitar
-a manutenção do projeto.
+Teste unitário verifica uma unidade isolada do código e confirma o resultado
+esperado. No Case-Law, o processo é aplicado durante o desenvolvimento, antes
+de uma alteração ser aprovada.
 
-O Case-Law possui frontend, backend e pipeline de dados. O processo de testes
-unitários é aplicado a essas partes de acordo com a linguagem e a lógica de
-cada unidade.
+## Definição dos critérios
 
-## Aplicação do Teste Unitário
+Na reunião de planejamento/refinamento, a equipe de desenvolvimento define:
 
-A unidade testada é uma função, método, classe, serviço ou componente que
-possui lógica verificável.
+- a unidade que será coberta;
+- o comportamento esperado;
+- cenários de sucesso, erro e limite;
+- dependências que serão simuladas;
+- evidência necessária para aprovar a alteração.
 
-### 1. Planejamento dos casos de teste
+O responsável pelo produto apresenta o objetivo da história. Os desenvolvedores
+transformam o objetivo em critérios verificáveis. O revisor confere se os
+testes atendem aos critérios.
 
-Na reunião de planejamento são definidas as classes, funções e componentes
-que serão cobertos pelos testes.
+## Aplicação do processo
 
-São priorizados:
+1. A equipe escolhe funções, métodos, classes ou componentes com lógica.
+2. O desenvolvedor implementa a alteração e seus testes.
+3. Os testes são executados localmente.
+4. O resultado é anexado à revisão.
+5. Outro integrante verifica cenários, expectativas e isolamento.
+6. A PR é aprovada quando os critérios são atendidos.
+7. A PR é recusada/devolvida quando há falha ou cobertura inadequada.
+8. O autor corrige a alteração, executa novamente e atualiza a evidência.
 
-- regras de negócio;
-- serviços;
-- funções utilitárias;
-- validações;
-- transformações de dados;
-- componentes do frontend com comportamento;
-- código com maior risco de regressão.
+Quem corrige é o autor da alteração que quebrou o comportamento. Se a falha
+vier de uma alteração já integrada, o revisor encaminha o defeito ao autor
+responsável pela mudança.
 
-Infraestrutura sem comportamento próprio não é o foco dos testes unitários.
+## Estrutura dos casos
 
-### 2. Criação dos casos pelo desenvolvedor
-
-O desenvolvedor isola a unidade escolhida e define os cenários usando:
+Os casos seguem:
 
 - **Given:** contexto inicial;
-- **When:** ação ou método executado;
+- **When:** ação executada;
 - **Then:** resultado esperado.
 
-Quando a unidade possui dependências externas, o desenvolvedor utiliza mocks
-ou simulações para manter o teste isolado. O mock representa somente a
-dependência necessária para o cenário.
+Dependências externas são substituídas por mocks, fakes ou simulações quando
+necessário. O teste verifica a unidade, não a dependência substituída.
 
-### 3. Execução e análise
+## Critérios de aceitação
 
-Os testes são executados localmente antes da revisão da alteração. O
-desenvolvedor registra o comando utilizado, os cenários cobertos e o resultado
-obtido.
+Um teste é aceito quando:
 
-Uma falha é investigada e corrigida antes de a alteração ser considerada
-pronta.
+- verifica uma unidade específica;
+- atende ao comportamento definido no planejamento;
+- é isolado, determinístico e repetível;
+- possui expectativa clara;
+- falha quando a regra é quebrada;
+- tem resultado registrado na revisão.
 
-### 4. Qualidade e cobertura
+Cobertura é uma evidência complementar e não substitui cenários relevantes.
 
-A cobertura é analisada para identificar partes do código sem testes. Ela é
-avaliada junto com a relevância dos cenários e a qualidade das verificações,
-pois percentual de cobertura não garante qualidade perfeita.
-
-## Relação com DevOps
+## Fluxo DevOps
 
 ```text
-Planejamento
+Critério definido
     ↓
-Desenvolvimento
+Código e teste desenvolvidos
     ↓
-Testes unitários
+Teste executado
     ↓
-Análise dos resultados
+Resultado revisado
     ↓
-Correção ou aprovação
+PR aprovada ou devolvida
     ↓
-Próxima etapa do fluxo DevOps
+Verificação automatizada
 ```
-
-O teste unitário é a validação automatizada da unidade desenvolvida. O CI
-executa as verificações automatizadas em sua etapa própria do fluxo.
 
