@@ -41,6 +41,7 @@ Os cenários seguem:
 - **Given:** contexto inicial;
 - **When:** ação executada;
 - **Then:** resultado esperado.
+Organizam o teste em três partes: o contexto inicial, a ação realizada e o resultado esperado.
 
 ## Fluxo completo
 
