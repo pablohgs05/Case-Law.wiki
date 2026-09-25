@@ -133,13 +133,13 @@ decisão. O CI executa as suítes e impede o avanço de alteração sem aprovaç
 - Coverage Gutters: visualização da cobertura;
 - CI: execução automatizada dos comandos do processo.
 
-## 11. Fala pronta
+## 11. Resumindo..
 
-> “No Planning, o Product Owner apresenta a história e a equipe define
+> “Na planning, o PO apresenta a história e a equipe define
 > critérios, cenários e classificação. Unidade é a menor parte do código com
 > comportamento próprio que verificamos isoladamente. Unitário usa
 > dependências simuladas; integração usa a API com PostgreSQL real. O autor
 > implementa, executa e registra a evidência na PR. Outro integrante revisa.
 > Critério atendido aprova. Falha, classificação errada ou falta de evidência
-> devolve a PR ao autor, que corrige e executa de novo. Aprovada, a alteração
-> segue no DevOps. Esse é o processo aplicado no Scrum.”
+> devolve a PR ao dev, que corrige e executa de novo. Aprovada, a alteração
+> segue no DevOps."
