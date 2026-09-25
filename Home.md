@@ -118,3 +118,32 @@ O processo entrega testes classificados, comandos repetíveis e resultados
 verificáveis. A etapa de CI executa esses comandos e bloqueia a progressão
 quando os critérios não são atendidos. O processo define o contrato; o CI
 automatiza sua execução.
+
+## Roteiro curto para a apresentação
+
+> “No planejamento, a equipe define o comportamento esperado e classifica o
+> teste. Se verificamos uma função ou componente isolado, é unitário. Se
+> precisamos da API conversando com o PostgreSQL real, é integração. Essa
+> decisão é da equipe, não de uma única pessoa.”
+
+Mostre os comandos:
+
+```bash
+cd backend
+uv run pytest -m unit -v
+uv run pytest -m integration -v
+cd ../frontend
+npm test
+```
+
+Explique:
+
+> “O unitário passa sem banco porque as dependências externas são simuladas.
+> A integração só é aprovada com PostgreSQL de teste e fixtures reais. O
+> resultado vai para a PR, onde outro integrante confere a classificação,
+> os cenários e a evidência. Se falhar, a PR volta ao autor para correção e
+> nova execução; se passar, segue para as próximas etapas do DevOps.”
+
+O que precisa ser mostrado é o ciclo completo: critério definido, teste
+classificado, comando executado, resultado registrado, revisão e tratamento
+da falha.
