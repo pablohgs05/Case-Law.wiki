@@ -22,7 +22,7 @@ integração.
 
 ## 3. Quem define os critérios
 
-No Planning da história, o Product Owner apresenta o objetivo e a equipe de
+Na planning da história, o PO apresenta o objetivo e a equipe de
 desenvolvimento define em conjunto:
 
 1. a unidade ou integração coberta;
@@ -119,9 +119,9 @@ resultado.
 
 ## 9. DevOps
 
-O Scrum fornece a história e os critérios. O processo transforma esses
+O PO fornece a história e os critérios. O processo transforma esses
 critérios em testes repetíveis. A PR reúne código, testes, resultados e
-decisão. O CI executa as suítes e impede o avanço de alteração sem aprovação.
+decisão. O CI executa as suítes e impede o avanço de alteração sem aprovação (possível implementação de PR automática).
 
 ## 10. Ferramentas
 
