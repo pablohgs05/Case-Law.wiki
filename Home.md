@@ -32,6 +32,12 @@ O autor implementa o código e os testes. Outro integrante revisa a
 classificação, os cenários e os resultados. O responsável pelo processo
 organiza o fluxo, mas não decide sozinho o comportamento do produto.
 
+Os cenários seguem Given / When / Then:
+
+- **Given:** contexto inicial;
+- **When:** ação executada;
+- **Then:** resultado esperado.
+
 ## Fluxo aplicado
 
 ```text
