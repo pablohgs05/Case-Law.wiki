@@ -1,41 +1,13 @@
-# Aplicação demonstrável — 22/10/2026
+# Aplicação demonstrável — foco unitário
 
-A anotação validada pelo professor em [Fluxo de teste unitário](Fluxo-de-teste-unitario) foi preservada integralmente. Esta página documenta sua aplicação no fork, com os limites reais da execução.
+A [anotação do professor](Fluxo-de-teste-unitario) permanece intacta.
 
-## Entrega
+Cenário principal: classe utilitária StructuredEmenta.rebuild reconstrói cabeçalho/quatro seções sem perda ou troca. Quatro testes cobrem textos distintos, vazio, acento/quebra e espaços. Componente DecisionResultCard: três casos de trecho ausente, com orientação e identificação da decisão.
 
-- [Processo, planning proposta e comandos](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/TESTING.md)
-- [Roteiro de apresentação](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/APRESENTACAO.md)
-- [Resultados e bloqueios](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/EVIDENCIAS.md)
-- [Modelo de evidências e revisão na PR](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/.github/PULL_REQUEST_TEMPLATE/testes.md)
+[Comandos e processo](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/TESTING.md) · [Roteiro unitário](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/APRESENTACAO.md) · [Evidência atual](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/EXECUCAO-UNITARIA.md).
 
-## Recorte de planning proposto
+O ensaio altera a ordem na classe em cópia temporária e mantém os testes: quatro falhas deliberadas; restaura a classe e obtém quatro aprovações. Isso comprova detecção técnica e não review humano. Código real intacto.
 
-Os devs ainda devem ratificar história/sprint, critérios, classes/componentes e responsáveis. Não se afirma que uma planning ocorreu nem que os critérios novos foram aprovados pelo professor.
+[PR #1 no fork](https://github.com/pablohgs05/Case-Law/pull/1) preservada em draft. Ratificação da planning, vínculo das tarefas técnicas às histórias/sprint e revisão por outro integrante seguem pendentes. Usar a [ficha da equipe](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/PLANNING-E-REVISAO.md). Não houve acordo ou aprovação fabricados.
 
-- SCRUM-20: classe utilitária `StructuredEmenta`, método `rebuild`: preservar caracteres e ordem com textos vazios, acentos/quebras e espaços. Três casos unitários Dado/Quando/Então, sem banco ou rede.
-- SCRUM-20: integração da API de detalhe, SQL e PostgreSQL real: devolver todas as seções da ementa preparada pelo fixture.
-- SCRUM-55: componente `DecisionResultCard`: trecho vazio, espaços ou quebra de linha mostram orientação mantendo a identificação. Três casos isolados no frontend.
-
-O backend tem funções e classes; esta demonstração usa uma classe real para seguir literalmente o acordo. A equipe deve confirmar como enquadrar funções já existentes. Frontend usa componentes; páginas com API simulada não comprovam integração real com o backend.
-
-## Fluxo aplicado
-
-Planning → critérios/classes/componentes e classificação → dev implementa BDD e executa → comandos/resultados na PR → outro integrante revisa → critérios atendidos e testes obrigatórios aprovados: aprovar e seguir o fluxo. Caso contrário: devolver com motivo → autor corrige, inclusive conflitos de testes da PR → nova execução e evidências → nova revisão.
-
-O script de ensaio cria uma cópia temporária com expectativa errada: três falhas; restaura a expectativa correta: três aprovações. É demonstração, não review humano. Também houve falha intermitente real em teste existente de detalhe do frontend; a espera passou a verificar fim de carregamento em vez de título presente no loading. O relatório anterior e o log posterior estão na entrega.
-
-## Resultados e pendências
-
-- Backend unitário: 165 aprovados.
-- Frontend: 184 testes em 16 arquivos aprovados na execução final.
-- Integração: 195 ignorados, **pendente** por ausência de TEST_DATABASE_URL e PostgreSQL de teste disponível. Saída 0 com testes ignorados não aprova integração.
-- Revisão humana: pendente de outro integrante; nenhuma autoaprovação.
-
-O fixture de integração recria o schema core: usar somente banco exclusivo de testes, com pg_trgm, unaccent e vector. As instruções estão em TESTING.md. CI e ReqTrack são de outros responsáveis; esta entrega não modifica esses mecanismos nem promete bloqueio automático de merge.
-
-O main do fork incorporou o upstream `9587dc7` com merge `d6cfb77`, preservando oito commits próprios. Backup: `backup/fork-before-sync-20261022`. Nenhum push ou PR foi feito no repositório original.
-
-## PR da entrega
-
-[PR #1 — fluxo Scrum de testes](https://github.com/pablohgs05/Case-Law/pull/1), dentro do fork, em rascunho enquanto integração e revisão humana estiverem pendentes.
+[Integração posterior](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/INTEGRACAO-POSTERIOR.md): teste em arquivo próprio, compose isolado preparado. Sem Docker/PostgreSQL/TEST_DATABASE_URL neste computador, ambiente não executado. Os 195 ignorados históricos não são aprovados. Fora da aula unitária.
