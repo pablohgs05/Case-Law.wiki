@@ -1,13 +1,21 @@
-# Aplicação demonstrável — foco unitário
+# Aplicação demonstrável — fatos executados em 22/10/2026
 
-A [anotação do professor](Fluxo-de-teste-unitario) permanece intacta.
+O critério técnico explícito é preservar texto e ordem das seções de StructuredEmenta.rebuild, classe utilitária. Os testes estão organizados em Dado/Quando/Então. O componente DecisionResultCard cobre ausência de trecho sem perder identificação. Critérios implementados pelo autor, com ratificação dos devs ainda pendente.
 
-Cenário principal: classe utilitária StructuredEmenta.rebuild reconstrói cabeçalho/quatro seções sem perda ou troca. Quatro testes cobrem textos distintos, vazio, acento/quebra e espaços. Componente DecisionResultCard: três casos de trecho ausente, com orientação e identificação da decisão.
+Resultados locais no código d67dee1: 4 testes da classe e 3 do componente passaram; regressão selecionada backend 105 aprovados; frontend completo 221 aprovados. Lint, formatação e tipos verificados. [Execução e logs](https://github.com/pablohgs05/Case-Law/blob/test/unitarios-fluxo-dev/documentation/testing/EXECUCAO-UNITARIA.md).
 
-[Comandos e processo](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/TESTING.md) · [Roteiro unitário](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/APRESENTACAO.md) · [Evidência atual](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/EXECUCAO-UNITARIA.md).
+Na [PR #3 de sandbox](https://github.com/pablohgs05/Case-Law/pull/3), ed77944 introduziu troca deliberada da ordem na implementação: 4 falhas locais, saída 1. a65f469 corrigiu a classe em novo commit com testes intactos: 4 aprovações, saída 0. O CI do defeito foi cancelado; [CI da correção](https://github.com/pablohgs05/Case-Law/actions/runs/39824742488) passou. Não representa devolução humana. Nunca integrar o sandbox.
 
-O ensaio altera a ordem na classe em cópia temporária e mantém os testes: quatro falhas deliberadas; restaura a classe e obtém quatro aprovações. Isso comprova detecção técnica e não review humano. Código real intacto.
+A [PR #2](https://github.com/pablohgs05/Case-Law/pull/2) nasceu da dev atual, preservando código recente dos colegas. [CI do código](https://github.com/pablohgs05/Case-Law/actions/runs/39824620373) passou; conferir Checks do head atual antes de revisar/decidir. [Auditoria de branches, proteção, DoR/DoD e alternativas](https://github.com/pablohgs05/Case-Law/blob/test/unitarios-fluxo-dev/documentation/testing/AUDITORIA-FLUXO.md). A PR #1 foi encerrada sem merge e preservada com backup; trocar só sua base traria escopo herdado de main.
 
-[PR #1 no fork](https://github.com/pablohgs05/Case-Law/pull/1) preservada em draft. Ratificação da planning, vínculo das tarefas técnicas às histórias/sprint e revisão por outro integrante seguem pendentes. Usar a [ficha da equipe](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/PLANNING-E-REVISAO.md). Não houve acordo ou aprovação fabricados.
+Na raiz da branch test/unitarios-fluxo-dev, PowerShell:
 
-[Integração posterior](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/INTEGRACAO-POSTERIOR.md): teste em arquivo próprio, compose isolado preparado. Sem Docker/PostgreSQL/TEST_DATABASE_URL neste computador, ambiente não executado. Os 195 ignorados históricos não são aprovados. Fora da aula unitária.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Apresentar-Unitarios.ps1
+```
+
+Executa classe, componente e ensaio em cópia temporária, com logs. [Roteiro da aula](https://github.com/pablohgs05/Case-Law/blob/test/unitarios-fluxo-dev/documentation/testing/APRESENTACAO.md).
+
+Passagem humana pendente: colega acessa [PR #2](https://github.com/pablohgs05/Case-Law/pull/2) pela própria conta, valida a [ficha](https://github.com/pablohgs05/Case-Law/blob/test/unitarios-fluxo-dev/documentation/testing/PLANNING-E-REVISAO.md) com os devs e registra review do commit atual. Sem ratificação/review, não declarar DoD completo nem realizar merge. Uma devolução real exige correção, nova execução e nova revisão; não encenar rejeição.
+
+Promoção posterior segue dev → main pelo responsável, considerando todo o conjunto de dev. Não foi aberta antecipadamente. Integração e 195 ignorados históricos continuam fora do aceite desta entrega. Nenhuma alteração em CI, proteção, ReqTrack ou original.

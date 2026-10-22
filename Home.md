@@ -1,15 +1,13 @@
-# Testes do Case-Law
+# Testes unitários do Case-Law
 
-**Primeira apresentação: somente unitários.** Backend: classes de regra de negócio, serviço e utilitárias. Frontend: componentes, conforme a [anotação original do professor](Fluxo-de-teste-unitario), preservada integralmente.
+A demonstração técnica foi executada no fork. [Anotação original do professor](Fluxo-de-teste-unitario), preservada.
 
-- [Aplicação demonstrável e estado real](Aplicacao-demonstravel)
-- [Processo, cenários e comandos](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/TESTING.md)
-- [Roteiro da aula unitária](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/APRESENTACAO.md)
-- [Ficha para ratificar na planning e revisar](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/PLANNING-E-REVISAO.md)
-- [Integração posterior, separada](https://github.com/pablohgs05/Case-Law/blob/test/scrum-demonstracao/documentation/testing/INTEGRACAO-POSTERIOR.md)
+- [PR #2: contribuição → dev](https://github.com/pablohgs05/Case-Law/pull/2), substitui #1 encerrada sem merge.
+- [PR #3: sandbox com falha e correção em commits](https://github.com/pablohgs05/Case-Law/pull/3), não integrar.
+- [Aplicação e estado real](Aplicacao-demonstravel).
+- [Roteiro oral de 7–9 minutos](https://github.com/pablohgs05/Case-Law/blob/test/unitarios-fluxo-dev/documentation/testing/APRESENTACAO.md).
+- [Ficha para critérios e review humano](https://github.com/pablohgs05/Case-Law/blob/test/unitarios-fluxo-dev/documentation/testing/PLANNING-E-REVISAO.md).
 
-Devs definem classe/componente, critérios, cenários Dado/Quando/Então e classificação na planning. Autor isola, executa e registra comandos, SHA e logs na PR. Outro integrante confere critérios, classificação e evidências: solicita alterações com motivo ou aprova. Autor corrige falhas/conflitos introduzidos na PR e executa de novo; segue nova revisão.
+Fluxo de código confirmado: contribuição → dev → main. CI e regras existentes preservados. Main/dev não receberam a demonstração. Ratificação de planning, revisão por outro integrante e decisão de merge continuam pendentes; não houve aceite do professor alegado.
 
-O DoR/DoD existente continua aplicável: subtarefas estimadas, critérios testáveis, review por outro membro, CI verde e teste provado quebrando o código. Testes locais não concluem sozinhos o DoD. CI/ReqTrack não foram alterados. Funções e páginas da suíte histórica precisam de enquadramento pelos devs; não substituem automaticamente o recorte de classes/componentes pedido pelo professor.
-
-Planning e decisão humana continuam pendentes até registro real. Não há alegação de aprovação ou reunião realizada.
+Integração está separada na branch histórica test/scrum-demonstracao. Os 195 ignorados históricos não são aprovações.
