@@ -1,5 +1,7 @@
 # Processo de testes do Case-Law
 
+> Atualização de 22/10/2026: consultar [Aplicação demonstrável](Aplicacao-demonstravel) para critérios ligados ao código, resultados, roteiro e bloqueios. A anotação original em [Fluxo de teste unitário](Fluxo-de-teste-unitario) permanece preservada. Backend: classes; frontend: componentes; enquadramento das funções existentes a confirmar pelos devs.
+
 ## 1. O que é uma unidade
 
 Unidade é a menor parte do código que possui um comportamento próprio e pode
@@ -121,7 +123,7 @@ resultado.
 
 O PO fornece a história e os critérios. O processo transforma esses
 critérios em testes repetíveis. A PR reúne código, testes, resultados e
-decisão. O CI executa as suítes e impede o avanço de alteração sem aprovação (possível implementação de PR automática).
+decisão. CI e ReqTrack são responsabilidade de outros integrantes; não fazem parte desta entrega. A aprovação depende da revisão dos critérios e das evidências, sem afirmar bloqueio automático de merge.
 
 ## 10. Ferramentas
 
@@ -143,3 +145,4 @@ decisão. O CI executa as suítes e impede o avanço de alteração sem aprovaç
 > Critério atendido aprova. Falha, classificação errada ou falta de evidência
 > devolve a PR ao dev, que corrige e executa de novo. Aprovada, a alteração
 > segue no DevOps."
+
